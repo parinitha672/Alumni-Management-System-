@@ -1,96 +1,120 @@
+import "./Jobs.css";
+
 function Jobs() {
+
   const jobs = [
+
     {
-      role: "Software Developer Intern",
-      company: "Tech Solutions Pvt Ltd",
-      location: "Bangalore",
+      company:"Infosys",
+      role:"Software Developer",
+      location:"Bangalore",
+      experience:"0-2 Years",
+      skills:"React, Java, SQL"
     },
+
     {
-      role: "Data Analyst",
-      company: "Analytics Hub",
-      location: "Remote",
+      company:"TCS",
+      role:"Data Analyst",
+      location:"Pune",
+      experience:"1-3 Years",
+      skills:"Python, SQL, Excel"
     },
+
     {
-      role: "Frontend Developer",
-      company: "Digital Innovations",
-      location: "Hyderabad",
+      company:"Wipro",
+      role:"Frontend Developer",
+      location:"Hyderabad",
+      experience:"0-2 Years",
+      skills:"React, JavaScript, CSS"
     },
+
+    {
+      company:"Accenture",
+      role:"Machine Learning Engineer",
+      location:"Bangalore",
+      experience:"2-4 Years",
+      skills:"Python, ML, AI"
+    }
+
   ];
 
+
   return (
-    <div
-      style={{
-        minHeight: "80vh",
-        padding: "40px",
-        background: "#dbeafe",
-      }}
-    >
 
-      <h1
-        style={{
-          textAlign: "center",
-          color: "#2563eb",
-        }}
-      >
-        💼 Job Opportunities
-      </h1>
+    <div className="jobs-page">
 
 
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "center",
-          gap: "25px",
-          flexWrap: "wrap",
-          marginTop: "30px",
-        }}
-      >
+      <section className="jobs-header">
 
-        {jobs.map((job) => (
-          <div
-            key={job.role}
-            style={{
-              width: "300px",
-              background: "white",
-              padding: "25px",
-              borderRadius: "12px",
-              boxShadow: "0 4px 10px rgba(0,0,0,0.1)",
-            }}
-          >
+        <h1>💼 Career Opportunities</h1>
 
-            <h2>
-              {job.role}
-            </h2>
+        <p>
+          Explore job openings and career opportunities
+          shared by our alumni network.
+        </p>
 
-            <p>
-              🏢 Company: {job.company}
-            </p>
-
-            <p>
-              📍 Location: {job.location}
-            </p>
+      </section>
 
 
-            <button
-              style={{
-                background:"#2563eb",
-                color:"white",
-                border:"none",
-                padding:"10px 20px",
-                borderRadius:"6px",
-              }}
-            >
-              Apply Now
-            </button>
+
+      <div className="jobs-grid">
 
 
-          </div>
-        ))}
+        {
+          jobs.map((job,index)=>(
+
+            <div className="job-card" key={index}>
+
+
+              <div className="company-logo">
+                🏢
+              </div>
+
+
+              <h2>
+                {job.role}
+              </h2>
+
+
+              <h3>
+                {job.company}
+              </h3>
+
+
+              <p>
+                📍 {job.location}
+              </p>
+
+
+              <p>
+                👨‍💻 Experience: {job.experience}
+              </p>
+
+
+              <p>
+                🛠 Skills: {job.skills}
+              </p>
+
+
+              <button>
+                Apply Now
+              </button>
+
+
+            </div>
+
+          ))
+        }
+
 
       </div>
 
+
     </div>
+
   );
+
 }
+
 
 export default Jobs;

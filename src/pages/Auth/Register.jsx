@@ -1,173 +1,202 @@
-import { useNavigate } from "react-router-dom";
+import "./Auth.css";
 import { useState } from "react";
 
 function Register() {
-  const navigate = useNavigate();
 
-  const [role, setRole] = useState("");
 
-  const roles = [
-    "Student",
-    "Alumni",
-    "Faculty",
-    "Parent",
-  ];
+  const [formData, setFormData] = useState({
+
+    name:"",
+    email:"",
+    role:"",
+    password:""
+
+  });
+
+
+
+  const handleChange = (e)=>{
+
+    setFormData({
+
+      ...formData,
+
+      [e.target.name]: e.target.value
+
+    });
+
+  };
+
+
+
+
+  const handleSubmit = (e)=>{
+
+    e.preventDefault();
+
+
+    console.log(formData);
+
+
+    alert("Registration Successful 🎉");
+
+
+  };
+
+
+
 
   return (
-    <div
-      style={{
-        minHeight: "80vh",
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        background: "#dbeafe",
-      }}
-    >
 
-      <div
-        style={{
-          width: "420px",
-          background: "#bfdbfe",
-          padding: "35px",
-          borderRadius: "12px",
-          boxShadow: "0 4px 15px rgba(0,0,0,0.15)",
-        }}
-      >
-
-        <h2
-          style={{
-            textAlign: "center",
-            color: "#1d4ed8",
-          }}
-        >
-          Create Account
-        </h2>
+    <div className="auth-page">
 
 
-        <p
-          style={{
-            textAlign: "center",
-            color: "black",
-            fontWeight: "bold",
-          }}
-        >
-          Select your role
+      <div className="auth-card">
+
+
+        <h1>
+          🎓 Create Account
+        </h1>
+
+
+        <p>
+          Join Alumni Portal Community
         </p>
 
 
-        {/* Role Selection */}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: "15px",
-            marginTop: "20px",
-          }}
-        >
 
-          {roles.map((item) => (
-            <button
-              key={item}
-              onClick={() => setRole(item)}
-              style={{
-                padding: "15px",
-                borderRadius: "25px",
-                border:
-                  role === item
-                    ? "2px solid #2563eb"
-                    : "1px solid #64748b",
-
-                background:
-                  role === item
-                    ? "#93c5fd"
-                    : "white",
-
-                color: "black",
-                cursor: "pointer",
-                fontWeight: "bold",
-                fontSize: "15px",
-              }}
-            >
-              {item}
-            </button>
-          ))}
-
-        </div>
+        <form onSubmit={handleSubmit}>
 
 
-        {role && (
-          <>
-
-            <p
-              style={{
-                textAlign: "center",
-                marginTop: "25px",
-                color: "#1d4ed8",
-                fontWeight: "bold",
-              }}
-            >
-              Register as {role}
-            </p>
+          <label>
+            Full Name
+          </label>
 
 
-            <input
-              type="text"
-              placeholder="Full Name"
-              style={inputStyle}
-            />
+          <input
+
+            type="text"
+
+            name="name"
+
+            placeholder="Enter your name"
+
+            value={formData.name}
+
+            onChange={handleChange}
+
+          />
 
 
-            <input
-              type="email"
-              placeholder="Email"
-              style={inputStyle}
-            />
 
 
-            <input
-              type="password"
-              placeholder="Password"
-              style={inputStyle}
-            />
+          <label>
+            Email
+          </label>
 
 
-            <button
-              onClick={() => navigate("/dashboard")}
-              style={{
-                width: "100%",
-                marginTop: "20px",
-                padding: "12px",
-                background: "#2563eb",
-                color: "white",
-                border: "none",
-                borderRadius: "6px",
-                cursor: "pointer",
-                fontWeight: "bold",
-              }}
-            >
-              Register
-            </button>
+          <input
 
-          </>
-        )}
+            type="email"
+
+            name="email"
+
+            placeholder="Enter email"
+
+            value={formData.email}
+
+            onChange={handleChange}
+
+          />
+
+
+
+
+
+          <label>
+            User Type
+          </label>
+
+
+          <select
+
+          name="role"
+
+          value={formData.role}
+
+          onChange={handleChange}
+
+          >
+
+            <option value="">
+              Select Role
+            </option>
+
+
+            <option value="student">
+              Student
+            </option>
+
+
+            <option value="alumni">
+              Alumni
+            </option>
+
+
+            <option value="faculty">
+              Faculty
+            </option>
+
+
+          </select>
+
+
+
+
+
+          <label>
+            Password
+          </label>
+
+
+          <input
+
+            type="password"
+
+            name="password"
+
+            placeholder="Create password"
+
+            value={formData.password}
+
+            onChange={handleChange}
+
+          />
+
+
+
+
+          <button type="submit">
+
+            Register
+
+          </button>
+
+
+
+        </form>
+
+
 
       </div>
 
+
+
     </div>
+
   );
+
 }
-
-
-const inputStyle = {
-  width: "100%",
-  padding: "12px",
-  marginTop: "15px",
-  borderRadius: "6px",
-  border: "1px solid #64748b",
-  background: "white",
-  color: "black",
-  fontSize: "15px",
-};
 
 
 export default Register;

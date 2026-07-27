@@ -1,19 +1,15 @@
-import { Link, Outlet } from "react-router-dom";
+import { Outlet } from "react-router-dom";
+import Navbar from "../components/Navbar/Navbar";
 
 function MainLayout() {
   return (
-    <div>
-      <nav>
-        <h2>Alumni Management System</h2>
+    <>
+      <Navbar />
 
-        <Link to="/">Home</Link>
-        <Link to="/login">Login</Link>
-        <Link to="/events">Events</Link>
-        <Link to="/jobs">Job</Link>
-      </nav>
-
-      <Outlet />
-    </div>
+      <main>
+        <Outlet />
+      </main>
+    </>
   );
 }
 

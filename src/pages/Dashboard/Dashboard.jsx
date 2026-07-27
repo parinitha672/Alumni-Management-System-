@@ -1,63 +1,201 @@
+import "./Dashboard.css";
+
 function Dashboard() {
+
   return (
-    <div
-      style={{
-        minHeight: "80vh",
-        padding: "40px",
-        background: "#f1f5f9",
-      }}
-    >
-      <h1
-        style={{
-          textAlign: "center",
-          color: "#2563eb",
-        }}
-      >
-        🎓 Alumni Dashboard
-      </h1>
 
-      <p
-        style={{
-          textAlign: "center",
-        }}
-      >
-        Welcome to the Alumni Management System
-      </p>
+    <div className="dashboard-container">
 
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "center",
-          gap: "25px",
-          marginTop: "40px",
-        }}
-      >
-        <div style={cardStyle}>
-          <h2>👤 Profile</h2>
-          <p>Manage your alumni profile details</p>
+
+      {/* Sidebar */}
+
+      <aside className="sidebar">
+
+        <h2>
+          🎓 Alumni Portal
+        </h2>
+
+
+        <ul>
+
+          <li>🏠 Dashboard</li>
+
+          <li>👨‍🎓 Alumni</li>
+
+          <li>📅 Events</li>
+
+          <li>💼 Jobs</li>
+
+          <li>👤 Profile</li>
+
+          <li>⚙ Settings</li>
+
+          <li>🚪 Logout</li>
+
+        </ul>
+
+
+      </aside>
+
+
+
+
+      {/* Main Content */}
+
+      <main className="dashboard-main">
+
+
+        <div className="dashboard-top">
+
+          <h1>
+            Welcome to Dashboard 👋
+          </h1>
+
+
+          <p>
+            Manage alumni connections, events and career opportunities.
+          </p>
+
         </div>
 
-        <div style={cardStyle}>
-          <h2>📅 Events</h2>
-          <p>View upcoming alumni events</p>
+
+
+
+        {/* Cards */}
+
+        <div className="dashboard-cards">
+
+
+          <div className="dash-card">
+
+            <h2>
+              5000+
+            </h2>
+
+            <p>
+              Total Alumni
+            </p>
+
+          </div>
+
+
+
+          <div className="dash-card">
+
+            <h2>
+              120+
+            </h2>
+
+            <p>
+              Events
+            </p>
+
+          </div>
+
+
+
+
+          <div className="dash-card">
+
+            <h2>
+              85+
+            </h2>
+
+            <p>
+              Job Opportunities
+            </p>
+
+          </div>
+
+
+
+
+          <div className="dash-card">
+
+            <h2>
+              250+
+            </h2>
+
+            <p>
+              Companies
+            </p>
+
+          </div>
+
+
+
         </div>
 
-        <div style={cardStyle}>
-          <h2>💼 Jobs</h2>
-          <p>Explore career opportunities</p>
+
+
+
+
+        {/* Bottom Sections */}
+
+        <div className="dashboard-sections">
+
+
+          <div className="section-box">
+
+
+            <h2>
+              📅 Upcoming Events
+            </h2>
+
+
+            <p>
+              • Alumni Meet - August 2026
+            </p>
+
+            <p>
+              • Career Seminar - September 2026
+            </p>
+
+            <p>
+              • Technical Workshop - October 2026
+            </p>
+
+
+          </div>
+
+
+
+
+          <div className="section-box">
+
+
+            <h2>
+              🔔 Recent Activities
+            </h2>
+
+
+            <p>
+              ✔ New alumni registered
+            </p>
+
+            <p>
+              ✔ New job posted
+            </p>
+
+            <p>
+              ✔ Event announcement added
+            </p>
+
+
+          </div>
+
+
         </div>
-      </div>
+
+
+      </main>
+
+
     </div>
+
   );
+
 }
 
-const cardStyle = {
-  width: "220px",
-  background: "white",
-  padding: "25px",
-  borderRadius: "10px",
-  boxShadow: "0 4px 10px rgba(0,0,0,0.1)",
-  textAlign: "center",
-};
 
 export default Dashboard;

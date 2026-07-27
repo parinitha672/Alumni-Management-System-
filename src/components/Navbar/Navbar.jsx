@@ -1,38 +1,93 @@
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
+import "./Navbar.css";
 
 function Navbar() {
+
   return (
-    <nav
-      style={{
-        background: "#2563eb",
-        color: "white",
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        padding: "15px 40px",
-      }}
-    >
-      <h2>🎓 Alumni Portal</h2>
+    <nav className="navbar">
 
-      <div style={{ display: "flex", gap: "25px" }}>
-        <Link to="/" style={{ color: "white", textDecoration: "none" }}>
-          Home
-        </Link>
-
-        <Link to="/login" style={{ color: "white", textDecoration: "none" }}>
-          Login
-        </Link>
-
-        <Link to="/events" style={{ color: "white", textDecoration: "none" }}>
-          Events
-        </Link>
-
-        <Link to="/jobs" style={{ color: "white", textDecoration: "none" }}>
-          Jobs
-        </Link>
+      <div className="logo">
+        🎓 Alumni Portal
       </div>
+
+
+      <ul className="nav-links">
+
+
+        <li>
+          <NavLink 
+            to="/"
+            end
+          >
+            Home
+          </NavLink>
+        </li>
+
+
+        <li>
+          <NavLink to="/about">
+            About
+          </NavLink>
+        </li>
+
+
+        <li>
+          <NavLink to="/features">
+            Features
+          </NavLink>
+        </li>
+
+
+        <li>
+          <NavLink to="/events">
+            Events
+          </NavLink>
+        </li>
+
+
+        <li>
+          <NavLink to="/jobs">
+            Jobs
+          </NavLink>
+        </li>
+
+
+        <li>
+          <NavLink to="/alumni">
+            Alumni
+          </NavLink>
+        </li>
+
+
+        <li>
+          <NavLink to="/profile">
+            Profile
+          </NavLink>
+        </li>
+
+
+        <li>
+          <NavLink to="/login">
+            Login
+          </NavLink>
+        </li>
+
+
+        <li>
+          <NavLink 
+            className="register-btn"
+            to="/register"
+          >
+            Register
+          </NavLink>
+        </li>
+
+
+      </ul>
+
     </nav>
   );
 }
+
 
 export default Navbar;

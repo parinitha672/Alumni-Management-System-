@@ -1,89 +1,135 @@
+import "./Events.css";
+
 function Events() {
+
   const events = [
+
     {
-      title: "Annual Alumni Meet 2026",
-      date: "15 August 2026",
+      title:"Annual Alumni Meet 2026",
+      date:"15 August 2026",
+      venue:"College Auditorium",
+      category:"Networking",
+      organizer:"Alumni Association",
       description:
-        "A networking event where alumni and students connect, share experiences, and build professional relationships.",
+      "A gathering where alumni, students and faculty connect, share experiences and build relationships."
     },
+
     {
-      title: "Career Guidance Session",
-      date: "25 August 2026",
+      title:"Career Guidance Seminar",
+      date:"25 August 2026",
+      venue:"Seminar Hall",
+      category:"Career",
+      organizer:"Placement Cell",
       description:
-        "Industry experts and alumni will guide students about career opportunities and skills required.",
+      "Industry experts and alumni provide career guidance and placement preparation tips."
     },
+
     {
-      title: "Technical Workshop",
-      date: "10 September 2026",
+      title:"Startup Networking Summit",
+      date:"5 September 2026",
+      venue:"Innovation Centre",
+      category:"Entrepreneurship",
+      organizer:"Startup Club",
       description:
-        "Hands-on workshop conducted by alumni professionals on emerging technologies.",
+      "Connect with startup founders and learn about entrepreneurship opportunities."
     },
+
+    {
+      title:"Technical Workshop",
+      date:"20 September 2026",
+      venue:"Computer Science Block",
+      category:"Workshop",
+      organizer:"Department Club",
+      description:
+      "Hands-on technical sessions conducted by experienced professionals."
+    }
+
   ];
 
-  return (
-    <div
-      style={{
-        minHeight: "80vh",
-        padding: "40px",
-        background: "#dbeafe",
-      }}
-    >
-      <h1
-        style={{
-          textAlign: "center",
-          color: "#2563eb",
-        }}
-      >
-        📅 Upcoming Events
-      </h1>
 
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "center",
-          gap: "25px",
-          flexWrap: "wrap",
-          marginTop: "30px",
-        }}
-      >
-        {events.map((event) => (
-          <div
-            key={event.title}
-            style={{
-              width: "300px",
-              background: "white",
-              padding: "25px",
-              borderRadius: "12px",
-              boxShadow: "0 4px 10px rgba(0,0,0,0.1)",
-            }}
-          >
-            <h2>{event.title}</h2>
+  return (
+
+    <div className="events-page">
+
+
+      <div className="events-header">
+
+        <h1>📅 Alumni Events</h1>
+
+        <p>
+          Participate in networking events, workshops,
+          seminars and alumni activities.
+        </p>
+
+      </div>
+
+
+
+      <div className="events-grid">
+
+
+      {
+        events.map((event,index)=>(
+
+          <div className="event-card" key={index}>
+
+
+            <div className="date-box">
+
+              <span>
+                📅
+              </span>
+
+              {event.date}
+
+            </div>
+
+
+
+            <h2>
+              {event.title}
+            </h2>
+
 
             <p>
-              📌 Date: {event.date}
+              <b>Category:</b> {event.category}
             </p>
 
+
             <p>
+              <b>Venue:</b> {event.venue}
+            </p>
+
+
+            <p>
+              <b>Organizer:</b> {event.organizer}
+            </p>
+
+
+            <p className="description">
               {event.description}
             </p>
 
-            <button
-              style={{
-                background: "#2563eb",
-                color: "white",
-                border: "none",
-                padding: "10px 20px",
-                borderRadius: "6px",
-              }}
-            >
-              Register
+
+            <button>
+              Register Now
             </button>
 
+
           </div>
-        ))}
+
+        ))
+      }
+
+
       </div>
+
+
     </div>
+
   );
+
 }
+
 
 export default Events;

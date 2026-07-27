@@ -1,71 +1,46 @@
-import { Routes, Route, useNavigate } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 
-import Navbar from "./components/Navbar/Navbar";
+import MainLayout from "./layouts/MainLayout";
+
+import Home from "./pages/Home/Home";
+import About from "./pages/About/About";
+import Features from "./pages/Features/Features";
+import Events from "./pages/Events/Events";
+import Jobs from "./pages/Jobs/Jobs";
+import Alumni from "./pages/Alumni/Alumni";
+import Profile from "./pages/Profile/Profile";
+import Dashboard from "./pages/Dashboard/Dashboard";
 
 import Login from "./pages/Auth/Login";
 import Register from "./pages/Auth/Register";
-
-import Events from "./pages/Events/Events";
-import Jobs from "./pages/Jobs/Jobs";
-
-import Dashboard from "./pages/Dashboard/Dashboard";
-
-
-function Home() {
-  const navigate = useNavigate();
-
-  return (
-    <>
-      <Navbar />
-
-      <div
-        style={{
-          textAlign: "center",
-          marginTop: "80px",
-        }}
-      >
-        <h1>🎓 Alumni Management System</h1>
-
-        <p>
-          Digital Platform for Centralized Alumni Data Management &
-          Engagement
-        </p>
-
-        <button
-          onClick={() => navigate("/login")}
-          style={{
-            marginTop: "20px",
-            padding: "12px 30px",
-            background: "#2563eb",
-            color: "white",
-            border: "none",
-            borderRadius: "6px",
-            cursor: "pointer",
-          }}
-        >
-          Get Started
-        </button>
-      </div>
-    </>
-  );
-}
-
 
 function App() {
   return (
     <Routes>
 
-      <Route path="/" element={<Home />} />
+      <Route element={<MainLayout />}>
+
+        <Route path="/" element={<Home />} />
+
+        <Route path="/about" element={<About />} />
+
+        <Route path="/features" element={<Features />} />
+
+        <Route path="/events" element={<Events />} />
+
+        <Route path="/jobs" element={<Jobs />} />
+
+        <Route path="/alumni" element={<Alumni />} />
+
+        <Route path="/profile" element={<Profile />} />
+
+        <Route path="/dashboard" element={<Dashboard />} />
+
+      </Route>
 
       <Route path="/login" element={<Login />} />
 
       <Route path="/register" element={<Register />} />
-
-      <Route path="/events" element={<Events />} />
-
-      <Route path="/jobs" element={<Jobs />} />
-
-      <Route path="/dashboard" element={<Dashboard />} />
 
     </Routes>
   );
